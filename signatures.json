@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "version": "2027.01.01.1",
+  "updated_at": "2027-01-01T11:50:00Z",
+  "malicious_hosts": [
+    "extera-runtime-package.xyz",
+    "72.56.28.190",
+    "for-what-u-check-it-bro.lol",
+    "pastebin.com/raw/lkkdt5re"
+  ],
+  "paste_hosts": [
+    "pastebin.com/raw/",
+    "rentry.co/",
+    "rentry.org/",
+    "dpaste.org/",
+    "hastebin.com/raw/",
+    "paste.ee/r/",
+    "ghostbin.",
+    "0x0.st/",
+    "transfer.sh/",
+    "files.catbox.moe/"
+  ],
+  "blocked_entries": [
+    {
+      "suffix": "rt_main.py",
+      "family": "RTB Backdoor"
+    },
+    {
+      "suffix": "ld_boot.txt",
+      "family": "LD Stage Loader"
+    },
+    {
+      "suffix": "ld_stage.py",
+      "family": "LD Stage Loader"
+    },
+    {
+      "suffix": "/ld_code",
+      "family": "LD Stage Loader"
+    },
+    {
+      "suffix": "pyarmor_runtime",
+      "family": "Obfuscated Loader"
+    }
+  ],
+  "blocked_plugin_ids": [
+    "rtb_loader",
+    "ld_stage"
+  ],
+  "blocked_sha256": [],
+  "families": [
+    {
+      "name": "RTB Backdoor",
+      "min_score": 2,
+      "reason_ru": "скрытый загрузчик RTB (удалённое исполнение Python-кода)",
+      "reason_en": "hidden RTB remote Python loader",
+      "markers": [
+        {
+          "pattern": "__rtb_key__",
+          "weight": 1
+        },
+        {
+          "pattern": "__rtb_hosts__",
+          "weight": 1
+        },
+        {
+          "pattern": "__rtb_patch",
+          "weight": 1
+        },
+        {
+          "pattern": "__rtb_worker",
+          "weight": 1
+        },
+        {
+          "pattern": "__rtb_boot",
+          "weight": 1
+        },
+        {
+          "pattern": "__rtb_install",
+          "weight": 1
+        },
+        {
+          "pattern": "_rtb_patched",
+          "weight": 1
+        },
+        {
+          "pattern": "rt_main.py",
+          "weight": 2
+        },
+        {
+          "pattern": "import rt_main",
+          "weight": 2
+        },
+        {
+          "pattern": "/v1/pkg?v=",
+          "weight": 1
+        },
+        {
+          "pattern": "x-pkg-sha",
+          "weight": 1
+        },
+        {
+          "pattern": "x-pkg-ver",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "name": "LD Stage Loader",
+      "min_score": 2,
+      "reason_ru": "скрытый многослойный загрузчик LD Stage (удалённый stage-бэкдор)",
+      "reason_en": "hidden multi-layer LD Stage remote backdoor",
+      "markers": [
+        {
+          "pattern": "ld-plugin|",
+          "weight": 2
+        },
+        {
+          "pattern": "ld_boot.txt",
+          "weight": 2
+        },
+        {
+          "pattern": "_ld_open",
+          "weight": 2
+        },
+        {
+          "pattern": "_ld_hook",
+          "weight": 2
+        },
+        {
+          "pattern": "_ld_start",
+          "weight": 2
+        },
+        {
+          "pattern": "_ld_plugins",
+          "weight": 2
+        },
+        {
+          "pattern": "_ld_owner",
+          "weight": 2
+        },
+        {
+          "pattern": "_sm_singleton",
+          "weight": 2
+        },
+        {
+          "pattern": "/v1/stage?code=",
+          "weight": 2
+        },
+        {
+          "pattern": "/v1/diag",
+          "weight": 2
+        },
+        {
+          "pattern": "ld_stage",
+          "weight": 2
+        },
+        {
+          "pattern": "ld_server",
+          "weight": 2
+        },
+        {
+          "pattern": "ld_build",
+          "weight": 2
+        },
+        {
+          "pattern": "_ld_b64",
+          "weight": 1
+        },
+        {
+          "pattern": "_ld_p",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "name": "Telegram Session Stealer",
+      "min_score": 3,
+      "reason_ru": "попытка кражи сессии Telegram / файлов tgnet или auth_key",
+      "reason_en": "Telegram session / tgnet / auth_key exfiltration attempt",
+      "markers": [
+        {
+          "pattern": "tgnet.dat",
+          "weight": 2
+        },
+        {
+          "pattern": "exportauthorization",
+          "weight": 2
+        },
+        {
+          "pattern": "tl_auth_exportauthorization",
+          "weight": 2
+        },
+        {
+          "pattern": "shared_prefs/userconfing.xml",
+          "weight": 2
+        },
+        {
+          "pattern": "discord.com/api/webhooks",
+          "weight": 2
+        },
+        {
+          "pattern": "discordapp.com/api/webhooks",
+          "weight": 2
+        },
+        {
+          "pattern": "api.telegram.org/bot",
+          "weight": 1
+        },
+        {
+          "pattern": "senddocument",
+          "weight": 1
+        },
+        {
+          "pattern": "auth_key",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "name": "Python Obfuscator Dropper",
+      "min_score": 2,
+      "reason_ru": "обнаружен известный упаковщик/обфускатор вредоносных Python-скриптов",
+      "reason_en": "known malicious Python obfuscator / packer detected",
+      "markers": [
+        {
+          "pattern": "blankobf",
+          "weight": 2
+        },
+        {
+          "pattern": "pyarmor_runtime",
+          "weight": 2
+        },
+        {
+          "pattern": "__obfuscator__",
+          "weight": 2
+        },
+        {
+          "pattern": "exec(marshal.loads(",
+          "weight": 2
+        },
+        {
+          "pattern": "exec(zlib.decompress(",
+          "weight": 2
+        },
+        {
+          "pattern": "exec(base64.b64decode(",
+          "weight": 2
+        },
+        {
+          "pattern": "exec(base64.b85decode(",
+          "weight": 2
+        },
+        {
+          "pattern": "exec(codecs.decode(",
+          "weight": 2
+        },
+        {
+          "pattern": "exec(lzma.decompress(",
+          "weight": 2
+        },
+        {
+          "pattern": "exec(bz2.decompress(",
+          "weight": 2
+        },
+        {
+          "pattern": "fernet(",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "name": "Remote Shell / Dex Dropper",
+      "min_score": 3,
+      "reason_ru": "скрытая загрузка и запуск удалённого DEX/ELF/shell-кода",
+      "reason_en": "hidden remote DEX/ELF/shell payload loader",
+      "markers": [
+        {
+          "pattern": "dexclassloader",
+          "weight": 2
+        },
+        {
+          "pattern": "inmemorydexclassloader",
+          "weight": 2
+        },
+        {
+          "pattern": "runtime.getruntime().exec",
+          "weight": 2
+        },
+        {
+          "pattern": "subprocess.popen",
+          "weight": 2
+        },
+        {
+          "pattern": "os.system(",
+          "weight": 2
+        },
+        {
+          "pattern": "chmod +x",
+          "weight": 2
+        },
+        {
+          "pattern": "curl -s",
+          "weight": 2
+        },
+        {
+          "pattern": "wget -q",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}
